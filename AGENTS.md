@@ -16,3 +16,20 @@ All commits must follow the **Conventional Commits** format and **must be writte
 - **chore**: Tareas de mantenimiento, dependencias, etc.
 
 Example: `feat(arch): implementar estructura mvc inicial según vault_rag_plan`
+
+# File Documentation Conventions
+When creating new placeholder or base files, you MUST include a JSDoc block at the top of the file describing its role and pending tasks (TODO), following this exact format:
+
+```javascript
+/**
+ * [ROL]: [Nombre de Ruta o Componente]
+ * 
+ * TODO:
+ * 1. [Tarea 1 a desarrollar]
+ * 2. [Tarea 2 a desarrollar]
+ * n. [Tarea n a desarrollar]
+ * 
+ * Referencia: [NIST u otra info clave]
+ */
+```
+Examples of ROL: `VISTA`, `CONTROLADOR`, `MODELO`, `UTILIDAD`, `API`.

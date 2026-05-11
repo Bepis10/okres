@@ -20,4 +20,21 @@ Para mantener un historial limpio y legible, el equipo debe usar el estándar de
 ## 2. Estándares de Código
 - **Arquitectura**: Seguir estrictamente la estructura MVC definida en `vault_rag_plan.docx.md`.
 - **Seguridad**: Todo endpoint de API debe ser validado en el `middleware.js` (Zero Trust).
-- **IA**: No usar placeholders; si falta un componente, crearlo como archivo base con comentarios.
+- **IA**: No usar placeholders; si falta un componente, crearlo como archivo base con comentarios estructurados.
+
+### Documentación de Archivos Base
+Todo nuevo archivo creado como "placeholder" o base debe incluir un comentario JSDoc en la parte superior describiendo su rol y las tareas pendientes (TODO), siguiendo este formato:
+
+```javascript
+/**
+ * [ROL]: [Nombre de Ruta o Componente]
+ * 
+ * TODO:
+ * 1. [Tarea 1 a desarrollar]
+ * 2. [Tarea 2 a desarrollar]
+ * n. [Tarea n a desarrollar]
+ * 
+ * Referencia: [NIST u otra info clave]
+ */
+```
+Ejemplos de ROL: `VISTA`, `CONTROLADOR`, `MODELO`, `UTILIDAD`, `API`.
