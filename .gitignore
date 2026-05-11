@@ -41,3 +41,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+local_db.session.sql
+sqlite.db
+vault_rag_plan.docx.pdf
+AppContext-1.md
+.vscode/settings.json
