@@ -1,18 +1,21 @@
 import { NextResponse } from 'next/server';
 
 /**
- * Punto de Aplicación de Políticas (PEP)
- * Aquí se pueden implementar controles de acceso, logs de auditoría, etc.
+ * PEP (Policy Enforcement Point) - NIST SP 800-207
+ * 
+ * Este middleware actúa como el punto de interceptación central para 
+ * verificar identidades y permisos antes de permitir el acceso a recursos 
+ * sensibles como /home o /chat.
  */
 export function middleware(request) {
-  const response = NextResponse.next();
+  const { pathname } = request.nextUrl;
   
-  // Ejemplo: Añadir headers de seguridad o logs
-  console.log(`[PEP] Request: ${request.method} ${request.url}`);
+  // TODO: Implementar lógica de validación de sesión y autorización dinámica
+  console.log(`[ZTA_INTERCEPT]: Petición a ${pathname} desde ${request.ip || 'unknown IP'}`);
   
-  return response;
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: '/api/:path*', // Aplicar solo a rutas de API por ahora
+  matcher: ['/home/:path*', '/chat/:path*', '/api/:path*'],
 };
