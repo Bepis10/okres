@@ -1,10 +1,14 @@
 import { defineConfig } from "drizzle-kit";
 
+/**
+ * Configuración de Drizzle Kit
+ * Ajustada para desarrollo con SQLite.
+ */
 export default defineConfig({
   schema: "./src/models/schema.js",
   out: "./drizzle",
-  dialect: "postgresql",
+  dialect: "sqlite",
   dbCredentials: {
-    url: process.env.DATABASE_URL,
+    url: "sqlite.db",
   },
 });
