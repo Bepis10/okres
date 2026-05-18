@@ -8,10 +8,9 @@
   --unso-blue-light:  #3b82c4;
   --unso-sky:         #b8d9f0;
   --unso-sky-pale:    #e8f3fb;
-  color-scheme: light;
-  --bg-page:          #f2f4f7;
+
+  --bg-page:          #f7f8fa;
   --bg-surface:       #ffffff;
-  --bg-sidebar:       #1a3a5c;
 
   --text-primary:     #0f1923;
   --text-secondary:   #4a5568;
@@ -22,25 +21,26 @@
   --border-light:     #dde3ea;
   --border-mid:       #c5cfd9;
 
-  --background: var(--bg-page);
-  --foreground: var(--text-primary);
+  color-scheme: light;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html, body {
-  height: 100%;
-  font-family: 'Inter', system-ui, sans-serif;
-  background: var(--bg-page);
-  color: var(--text-primary);
-  -webkit-font-smoothing: antialiased;
-}
+html, body { height: 100%; font-family: 'Inter', system-ui, sans-serif; background: var(--bg-page); color: var(--text-primary); -webkit-font-smoothing: antialiased; }
 
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 99px; }
+
+aside, [data-sidebar] {
+  background: #1a3a5c !important;
+}
+
+#__next, #__next > div {
+  height: 100%;
+}
+
+body > div > div:first-child {
+  background-color: #1a3a5c !important;
+}
 
