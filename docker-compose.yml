@@ -1,0 +1,46 @@
+# Compatible OCI — URLs completas, sin nombres canónicos solos
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"          # ÚNICO servicio expuesto a internet
+    user: "1001:1001"        # NIST 800-207 — mínimos privilegios
+    environment:
+      - DATABASE_URL=postgresql://vault_user:${DB_PASSWORD}@postgres:5432/vault_db
+      - QDRANT_URL=http://qdrant:6333
+      - OLLAMA_URL=${OLLAMA_FACULTY_URL}   # Reemplazar por IP pública de la facultad
+    depends_on:
+      - postgres
+      - qdrant
+    networks:
+      - internal_net
+
+  postgres:
+    image: docker.io/library/postgres:16-alpine   # URL completa (OCI)
+    environment:
+      POSTGRES_USER: vault_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: vault_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - internal_net
+    # Sin "ports:" — no expuesto al exterior
+
+  qdrant:
+    image: docker.io/qdrant/qdrant:v1.9.0         # URL completa (OCI)
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - internal_net
+    # Sin "ports:" — no expuesto al exterior
+
+networks:
+  internal_net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  qdrant_data:

@@ -46,3 +46,8 @@ sqlite.db
 vault_rag_plan.docx.pdf
 AppContext-1.md
 .vscode/settings.json
+
+# Docker
+.env
+node_modules
+.next
