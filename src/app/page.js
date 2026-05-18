@@ -3,28 +3,42 @@ import SourcePanel from '@/components/SourcePanel';
 
 export default function Home() {
   return (
-    <div className="flex flex-col md:flex-row h-screen bg-zinc-50 dark:bg-black font-sans">
-      {/* Sidebar / Logo Area could go here */}
-      
-      {/* Main Chat Area */}
-      <main className="flex-1 flex flex-col p-4 md:p-8 overflow-hidden">
-        <header className="mb-6">
-          <h1 className="text-2xl font-bold text-zinc-900 dark:text-white">PPS RAG Assistant</h1>
-          <p className="text-sm text-zinc-500">Consulta inteligente sobre el repositorio</p>
-        </header>
-        
-        <div className="flex-1 flex gap-4 overflow-hidden">
-          {/* Chat Interface */}
-          <div className="flex-1 flex flex-col min-w-0">
-            <ChatBox />
+    <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', background: 'var(--bg-page)', fontFamily: 'Inter, sans-serif' }}>
+
+      {/* Navbar institucional UNSO */}
+      <nav style={{ background: 'var(--unso-navy)', padding: '0 24px', height: 52, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 32, height: 32, borderRadius: 8, background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.20)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16 }}>
+            🎓
           </div>
-          
-          {/* Sources Panel (Visible on Desktop) */}
-          <div className="hidden lg:block">
-            <SourcePanel />
+          <div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: '#ffffff', letterSpacing: '0.02em' }}>
+              UNSO — Universidad Nacional Raúl Scalabrini Ortiz
+            </div>
+            <div style={{ fontSize: 10, color: 'var(--unso-sky)', letterSpacing: '0.04em' }}>
+              FUNDAMENTOS DE CIBERCRIMEN
+            </div>
           </div>
         </div>
-      </main>
+        <div style={{ fontSize: 12, color: 'var(--text-on-navy-dim)' }}>
+          Campus Virtual
+        </div>
+      </nav>
+
+      {/* Main content */}
+      <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
+
+        {/* Chat area */}
+        <main style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minWidth: 0 }}>
+          <ChatBox />
+        </main>
+
+        {/* Sources panel */}
+        <aside style={{ width: 280, borderLeft: '1px solid var(--border-light)', background: '#ffffff', flexShrink: 0, display: 'flex', flexDirection: 'column' }}>
+          <SourcePanel />
+        </aside>
+
+      </div>
     </div>
   );
 }
