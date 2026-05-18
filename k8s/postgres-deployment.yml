@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+      - name: postgres
+        image: docker.io/library/postgres:16-alpine
+        env:
+        - name: POSTGRES_USER
+          value: vault_user
+        - name: POSTGRES_PASSWORD
+          value: Vault@Unso#2026!Rag
+        - name: POSTGRES_DB
+          value: vault_db
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+spec:
+  type: ClusterIP        # Solo red interna, nunca expuesto
+  selector:
+    app: postgres
+  ports:
+  - port: 5432
